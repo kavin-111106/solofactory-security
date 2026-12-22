@@ -1,0 +1,17 @@
+# Python virtual environments
+venv/
+backend/venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+backend/.env
+
+# Database files
+*.db
+
+# Pytest
+.pytest_cache/

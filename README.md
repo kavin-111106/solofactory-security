@@ -1,33 +1,28 @@
-# SoloFactory AI – Worker Identity, Access Control and Secure Action Gateway
-
-A cybersecurity prototype developed as part of the Five-Day Cybersecurity Engineering Bootcamp
+# SoloFactory AI – Worker Identity, Access Control & Secure Action Gateway
 
 ---
 
 ## 1. Project Overview
 
-SoloFactory AI is an Autonomous AI Workforce and Business Brain Platform designed to use multiple AI Workers to perform business-related activities.
+SoloFactory AI is an Autonomous AI Workforce and Business Brain Platform designed to support business operations through AI-powered workers.
 
-As AI Workers interact with business resources and execute tasks, security becomes an important requirement. Each Worker must have a unique identity, appropriate permissions and controlled access to resources.
+As AI workers become capable of accessing business information and performing actions, it becomes important to ensure that every worker operates securely and only within its assigned permissions.
 
-This project focuses on designing and developing a security layer that ensures AI Workers are authenticated, authorized and monitored before performing business operations.
+This project focuses on developing a security layer that manages AI worker identities, authenticates requests, controls access to resources, evaluates security policies, and requires human approval for sensitive actions.
 
-The prototype introduces Worker Identity Management, JWT Authentication, Role-Based Access Control (RBAC), Attribute-Based Access Control (ABAC), a Secure Action Gateway, Human Approval and Audit Logging.
-
----
+The goal is to build a prototype of a secure action execution system that prevents unauthorized access and provides accountability for AI-driven operations.
 
 ## 2. Project Objectives
 
-- Establish a unique identity for every AI Worker.
-- Implement secure authentication using JSON Web Tokens (JWT).
-- Control access using Role-Based Access Control.
-- Apply resource-level security using Attribute-Based Access Control.
-- Prevent unauthorized or sensitive actions.
-- Introduce human approval for critical operations.
-- Maintain audit records of Worker activities.
-- Build a locally runnable prototype using free technologies.
-
----
+- Establish unique identities for AI workers.
+- Implement secure authentication using JWT.
+- Apply Role-Based Access Control (RBAC).
+- Apply Attribute-Based Access Control (ABAC).
+- Follow the principle of least privilege.
+- Develop a Secure Action Gateway for validating requests.
+- Introduce human approval for sensitive operations.
+- Maintain audit logs for security monitoring.
+- Identify and evaluate possible AI-related security threats.
 
 ## 3. Technology Stack
 
@@ -40,427 +35,343 @@ The prototype introduces Worker Identity Management, JWT Authentication, Role-Ba
 | Authentication | JWT |
 | Password Security | bcrypt |
 | Access Control | RBAC and ABAC |
-| API Documentation | Swagger UI |
-| Testing | Pytest and HTTPX |
-| Security Analysis | Bandit |
+| Automated Testing | Pytest |
+| API Testing | Swagger UI |
+| Static Security Analysis | Bandit |
 | Version Control | Git and GitHub |
 
+All components are based on a local development setup using free tools.
+
 ---
 
-## 4. Security Architecture
+# 4. Development Progress
 
-The prototype follows a centralized security architecture in which AI Worker requests are validated before accessing protected resources.
+## Day 1 – Cybersecurity Research
 
-### 4.1 Worker Identity Management
+The first day focused on understanding the security challenges associated with AI-powered workers and autonomous business systems.
 
-Every AI Worker is assigned a unique Worker ID.
+### Research Areas
 
-Worker information includes:
-- Worker ID
-- Name
-- Role
-- Hashed password
-- Assigned permissions
-- Account status
+- Data Security Posture Management (DSPM).
+- AI worker identity and access management.
+- OWASP Top 10 for LLM Applications (2025).
+- OWASP Top 10 for Agentic Applications (2026).
+- MITRE ATLAS framework.
+- Security risks associated with autonomous AI agents.
 
-This allows individual Workers to be identified and managed independently.
+### Key Security Threats Identified
 
-### 4.2 Authentication
+The research covered threats such as:
 
-JWT-based authentication is used to verify Worker identity.
+1. Prompt injection.
+2. Unauthorized access.
+3. Weak authentication.
+4. Credential and secret exposure.
+5. Broken Object Level Authorization (BOLA).
+6. Excessive AI worker permissions.
+7. Unsafe tool execution.
+8. Unauthorized email operations.
+9. Approval workflow manipulation.
+10. Insufficient audit logging.
+11. Data leakage.
+12. Privilege escalation.
+13. Insecure API access.
+14. Malicious input handling.
+15. Unauthorized resource modification.
+16. Cascading agent failures.
+17. Insecure inter-agent communication.
+18. Inadequate monitoring.
+19. Sensitive information exposure.
+20. Uncontrolled autonomous actions.
 
-The authentication process includes:
+### Research Outcome
 
-1. Worker submits login credentials.
-2. The backend verifies the Worker ID and password.
-3. The password is checked against its stored bcrypt hash.
-4. A JWT access token is generated.
-5. The token is used to access protected API endpoints.
+The research established the need for unique worker identities, short-lived authentication tokens, least-privilege permissions, secure action validation, human approval, and proper audit logging.
 
-Access tokens have a limited validity period of 30 minutes.
+## Day 2 – Security Architecture and Design
 
-The JWT signing secret is loaded from an environment variable rather than being stored directly in the application code.
+The second day focused on designing the architecture and defining how AI workers should interact with business resources securely.
 
-### 4.3 Role-Based Access Control (RBAC)
+### Architecture Components
 
-RBAC assigns permissions based on the Worker’s role.
+- **AI Worker Identity:** Every worker has a unique identity.
+- **Authentication Layer:** Validates worker credentials and JWT tokens.
+- **RBAC:** Controls access based on assigned roles.
+- **ABAC:** Evaluates resource ownership and sensitivity.
+- **Secure Action Gateway:** Acts as the central validation layer before actions are executed.
+- **Human Approval:** Requires authorization for sensitive operations.
+- **Audit Logging:** Records security-related events for accountability.
 
-The prototype supports the following roles:
+### Worker Roles
 
-| Role | Example Permissions |
+| Worker Role | Assigned Permissions |
 |---|---|
-| Sales | Customer Read, Customer Update |
-| Marketing | Customer Read, Email Draft |
-| Engineering | Repository Read, Repository Write |
-| Founder | Access to the configured business operations |
+| Sales | Customer read and update |
+| Marketing | Customer read and email draft |
+| Engineering | Repository read and write |
+| Founder | Access to all defined permissions |
 
-A Worker must have permission through the role and must also have the corresponding permission assigned to their account.
+### Secure Action Workflow
 
-### 4.4 Attribute-Based Access Control (ABAC)
+The designed workflow follows this sequence:
 
-ABAC evaluates resource attributes before granting access.
+1. An AI worker initiates an action.
+2. The authentication layer validates its identity.
+3. The authorization layer checks assigned permissions.
+4. The policy engine evaluates resource access.
+5. Sensitive actions are forwarded for human approval.
+6. The gateway allows or rejects the request.
+7. Relevant events are recorded in audit logs.
 
-The prototype considers:
-- Worker identity
-- Resource owner
-- Resource sensitivity
+### Documentation Created
 
-Resource sensitivity levels include:
-- Public
-- Internal
-- Confidential
+- `architecture/worker-identity.md`
+- `architecture/permission-matrix.md`
+- `architecture/secure-action-workflow.md`
+- `architecture/security-architecture.md`
 
-For example, access to confidential resources is restricted to the Founder role, except when the requesting Worker is the resource owner.
+An architecture diagram was also created to represent the overall security workflow.
 
-### 4.5 Secure Action Gateway
+## Day 3 – Backend Development
 
-The Secure Action Gateway acts as a centralized security checkpoint for business actions.
+The third day focused on implementing the security architecture using Python and FastAPI.
 
-Before an action is allowed, the system checks the Worker’s permissions and evaluates the resource security policy.
+### Implemented Features
 
-The gateway helps prevent unauthorized operations and ensures that sensitive actions are identified before execution.
+**1. Worker Identity Management**
 
-### 4.6 Human Approval
+- Unique worker IDs.
+- Worker registration.
+- Role assignment.
+- Permission assignment.
+- Worker activation status.
 
-Certain sensitive actions are configured to require human approval.
+**2. Authentication**
 
-Examples include:
-- Sending emails
-- Writing to repositories
-- Processing payments
-- Deleting customer records
+- Password hashing using bcrypt.
+- Password verification.
+- JWT access token generation.
+- Token validation.
+- Protected API endpoints.
+- Token expiration configuration.
 
-The prototype includes an approval decision mechanism that can return approved or rejected results.
+**3. Role-Based Access Control**
 
-Sensitive actions submitted through the action endpoint are marked as pending approval rather than being executed immediately.
+The backend checks whether the worker's assigned role permits the requested action.
 
-### 4.7 Audit Logging
+**4. Attribute-Based Access Control**
 
-The prototype records information about Worker activities, including:
-- Worker ID
-- Requested action
-- Execution status
-- Additional details
-- Timestamp
+The policy engine evaluates resource ownership and sensitivity.
 
-These records help track allowed and denied operations.
+Confidential resources are restricted to the Founder role in the current prototype.
 
-**Current implementation:** Audit records are maintained in application memory and are cleared when the server restarts. Persistent database-based audit logging is planned as a future improvement.
+**5. Secure Action Gateway**
 
----
+The gateway combines role-based and attribute-based checks before allowing an action.
 
-## 5. Project Structure
+**6. Human Approval**
+
+Sensitive operations such as email sending, repository writing, payment processing, and customer deletion are identified as actions requiring human approval.
+
+**7. Audit Logging**
+
+The prototype records security events, including worker identity, action, status, details, and timestamp.
+
+### Backend Project Structure
 
 ```text
-solofactory-security/
+backend/
 │
-├── architecture/
-│   ├── worker-identity.md
-│   ├── permission-matrix.md
-│   ├── secure-action-workflow.md
-│   ├── security-architecture.md
-│   └── security-architecture-diagram
-│
-├── research/
-│   └── Day 1 cybersecurity research
-│
-├── backend/
-│   ├── app/
-│   │   ├── __init__.py
-│   │   ├── main.py
-│   │   ├── database.py
-│   │   ├── models.py
-│   │   ├── schemas.py
-│   │   ├── authentication.py
-│   │   ├── authorization.py
-│   │   ├── policy_engine.py
-│   │   ├── secure_gateway.py
-│   │   ├── approval.py
-│   │   ├── audit.py
-│   │   │
-│   │   └── routers/
-│   │       ├── workers.py
-│   │       └── actions.py
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── authentication.py
+│   ├── authorization.py
+│   ├── policy_engine.py
+│   ├── secure_gateway.py
+│   ├── approval.py
+│   ├── audit.py
 │   │
-│   ├── tests/
-│   │   ├── conftest.py
-│   │   └── test_approval.py
-│   │
-│   ├── .env
-│   ├── .gitignore
-│   └── requirements.txt
+│   └── routers/
+│       ├── workers.py
+│       └── actions.py
 │
-├── README.md
-└── DAY_2_README.md
+├── tests/
+│   ├── conftest.py
+│   └── test_approval.py
+│
+├── .env
+└── solofactory.db
 ```
 
-**Note:** The `.env` file, virtual environment, and local database should remain local and must not be uploaded to GitHub.
+*Note: `.env`, the local database, and the virtual environment are excluded from Git tracking.*
 
----
+### API Functionality
 
-## 6. Backend Implementation
-
-The backend is developed using FastAPI and SQLite.
-
-### 6.1 Worker Registration
-
-Workers can register through the registration API.
-
-The system:
-- Accepts Worker details.
-- Checks whether the Worker ID already exists.
-- Hashes the password using bcrypt.
-- Stores the Worker information in the SQLite database.
-
-### 6.2 Worker Login
-
-Registered Workers can log in using their credentials.
-
-After successful verification, the backend generates a JWT access token that is required for protected operations.
-
-### 6.3 Action Authorization
-
-When a Worker requests an action, the system checks:
-
-1. Whether the Worker is authenticated.
-2. Whether the requested action is valid.
-3. Whether the Worker role allows the action.
-4. Whether the permission is assigned to the Worker.
-5. Whether the Worker can access the requested resource.
-6. Whether human approval is required.
-
-### 6.4 Action Execution
-
-Normal authorized actions are simulated and recorded.
-
-Sensitive actions are marked as `PENDING_APPROVAL` and are not executed immediately.
-
-The current prototype does not yet implement a complete approval API or execution-after-approval workflow.
-
----
-
-## 7. API Endpoints
-
-The following endpoints are available in the prototype.
-
-| Method | Endpoint | Description |
+| Endpoint | Method | Purpose |
 |---|---|---|
-| GET | `/` | Backend health check |
-| POST | `/workers/register` | Register a new AI Worker |
-| POST | `/workers/login` | Authenticate a Worker and generate a JWT |
-| POST | `/actions/execute` | Validate and process a requested action |
-| GET | `/actions/audit-logs` | Retrieve audit records for the authenticated Worker |
+| `/` | GET | Backend health check |
+| `/workers/register` | POST | Register a new AI worker |
+| `/workers/login` | POST | Authenticate a worker |
+| `/actions/execute` | POST | Submit an action request |
+| `/actions/approve/{approval_id}` | POST | Process an approval decision |
+| `/actions/audit-logs` | GET | Retrieve audit logs |
 
-### API Documentation
-
-FastAPI provides interactive API documentation through Swagger UI.
-
-After starting the backend, open:
+API requests can be tested through FastAPI Swagger UI:
 
 `http://127.0.0.1:8000/docs`
 
-Use this interface to register Workers, log in, authorize requests and test protected endpoints.
+## Day 4 – Security Testing and Vulnerability Assessment
 
----
+The fourth day focused on evaluating the backend security mechanisms and identifying areas that require improvement.
 
-## 8. Installation and Setup
+### Security Testing Areas
 
-### Prerequisites
+- Authentication validation.
+- Invalid and expired JWT token handling.
+- Role-based permission enforcement.
+- Resource access restrictions.
+- Secure action gateway validation.
+- Human approval and rejection.
+- Audit log verification.
+- AI-specific security threat scenarios.
 
-- Python 3.10 or above
-- Git
-- Visual Studio Code (recommended)
+### Security Test Documentation
 
-### Step 1: Clone the Repository
+The following files were created:
+
+```text
+security-testing/
+│
+├── security-test-cases.md
+├── security-test-results.md
+└── vulnerability-report.md
+```
+
+A total of 20 security test cases were documented across authentication, authorization, secure action execution, AI security, and audit monitoring.
+
+### Observed Testing Results
+
+**Authentication Testing**
+
+An invalid JWT token was submitted to a protected endpoint. The backend rejected the request with:
+
+`Invalid or expired token`
+
+**Human Approval Testing**
+
+The approval workflow was tested using separate Founder accounts. An authorized Founder successfully rejected a pending sensitive action.
+
+Observed response:
+
+`Action rejected by Founder`
+
+**Audit Logging**
+
+Audit logs were retrieved after approval testing. The recorded entries included worker IDs, action names, approval statuses, approval IDs, and timestamps.
+
+**Automated Testing**
+
+Command:
 
 ```bash
-git clone https://github.com/kavin-111106/solofactory-security.git
-cd solofactory-security
+python -m pytest -v
 ```
 
-### Step 2: Navigate to the Backend
+Result:
+
+`4 passed`
+
+The automated tests covered approval requirements, normal actions, successful approval, and rejection.
+
+**Static Security Analysis**
+
+Command:
 
 ```bash
-cd backend
+python -m bandit -r app
 ```
 
-### Step 3: Create a Virtual Environment
+Results:
 
-```bash
-python -m venv venv
-```
-
-### Step 4: Activate the Virtual Environment
-
-For Windows PowerShell:
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-### Step 5: Install Dependencies
-
-```bash
-pip install fastapi uvicorn sqlalchemy python-jose[cryptography] passlib[bcrypt] python-multipart pydantic-settings python-dotenv pytest httpx bandit
-```
-
-### Step 6: Configure Environment Variables
-
-Create a `.env` file inside the `backend` folder.
-
-Add:
-
-```env
-SECRET_KEY=replace-with-a-long-random-secret
-```
-
-Use a strong, unique secret for your local environment. Do not upload this file to GitHub.
-
-### Step 7: Start the Backend Server
-
-```bash
-uvicorn app.main:app --reload
-```
-
-The backend will be available at:
-
-`http://127.0.0.1:8000`
-
-Open the Swagger documentation:
-
-`http://127.0.0.1:8000/docs`
-
----
-
-## 9. Testing
-
-Pytest is used to verify the approval-related functions.
-
-Run the tests from the `backend` directory:
-
-```bash
-pytest -v
-```
-
-### Current Test Results
-
-The initial test suite contains four tests:
-
-| Test Case | Expected Result |
-|---|---|
-| Sensitive action requires approval | True |
-| Normal action does not require approval | True |
-| Action approved | Approved |
-| Action rejected | Rejected |
-
-**Result:** 4 tests passed.
-
-Additional authentication, authorization, resource-access and API integration tests are planned.
-
----
-
-## 10. Security Analysis
-
-Bandit was used to perform static security analysis on the Python backend.
-
-Run:
-
-```bash
-bandit -r app
-```
-
-### Current Scan Results
-
-| Category | Findings |
+| Severity | Findings |
 |---|---:|
-| High Severity | 0 |
-| Medium Severity | 0 |
-| Low Severity | 1 |
+| High | 0 |
+| Medium | 0 |
+| Low | 1 |
 
-The remaining low-severity finding relates to the standard OAuth2 `bearer` token type string.
+The single low-severity finding was related to the standard OAuth2 token type string `bearer`, reviewed as a false positive in this context.
 
-The scan covered approximately 406 lines of code at the time of testing.
+### Testing Limitations
 
-Bandit provides static analysis and does not guarantee that the application is free from security vulnerabilities.
-
----
-
-## 11. Development Progress
-
-### Day 1 – Cybersecurity Research
-
-- Studied AI security concepts and risks.
-- Researched OWASP LLM and Agentic AI security guidance.
-- Studied MITRE ATLAS.
-- Identified threats related to AI Worker identity, access control and sensitive actions.
-- Prepared security recommendations.
-
-### Day 2 – Security Architecture and System Design
-
-- Designed the Worker Identity Management system.
-- Prepared the RBAC and ABAC permission matrix.
-- Designed the Secure Action Gateway workflow.
-- Created the security architecture diagram.
-- Documented the proposed security architecture.
-
-### Day 3 – Backend Implementation
-
-- Developed the FastAPI backend.
-- Implemented Worker registration and login.
-- Integrated JWT authentication.
-- Implemented RBAC and ABAC checks.
-- Developed the Secure Action Gateway.
-- Added a basic human approval mechanism.
-- Implemented audit logging.
-- Tested approval functions using Pytest.
-- Performed static security analysis using Bandit.
+- Prompt injection scenarios were documented but not dynamically tested against a live AI model.
+- Not all 20 planned security test cases were dynamically verified.
+- Audit logs are currently stored in memory and are lost when the server restarts.
+- Business operations are simulated rather than connected to real external services.
+- Additional testing is required before production deployment.
 
 ---
 
-## 12. Current Limitations
+# 5. Current Project Capabilities
 
-The current version is a working security prototype and has the following limitations:
+At the end of Day 4, the prototype includes:
 
-- Audit logs are stored in memory instead of persistent database storage.
-- Human approval is not yet implemented as a complete API workflow.
-- Business actions are simulated rather than connected to real business services.
-- The resource list and permission configuration are currently predefined.
-- Automated test coverage is limited to the initial test cases.
-- The project uses a local development configuration and requires additional hardening before production deployment.
-
----
-
-## 13. Future Enhancements
-
-The following improvements can strengthen the security system:
-
-- Implement persistent audit logging using SQLite.
-- Develop a complete human approval API.
-- Add execution-after-approval functionality.
-- Introduce configurable and dynamic permission management.
-- Add token revocation and refresh mechanisms.
-- Implement more comprehensive automated security tests.
-- Add rate limiting and request validation.
-- Integrate the gateway with actual AI Worker services.
-- Improve monitoring and security event reporting.
+- AI worker registration and identity management.
+- Password hashing and JWT authentication.
+- Role-based access control.
+- Attribute-based resource access policies.
+- Secure Action Gateway.
+- Sensitive action approval and rejection workflow.
+- In-memory audit logging.
+- Automated approval workflow tests.
+- Static security analysis using Bandit.
+- Documented security test cases and vulnerability assessment.
 
 ---
 
-## 14. Expected Outcome
+# 6. Future Improvements
 
-The project aims to provide a centralized security layer for AI Workers operating within SoloFactory AI.
+The following improvements can be considered in the next development phase:
 
-By combining unique Worker identities, JWT authentication, RBAC, ABAC, approval controls and audit logging, the prototype demonstrates how AI-driven business operations can be protected against unauthorized access and unsafe actions.
+- Persistent audit logging using SQLite.
+- More comprehensive automated security testing.
+- Improved approval workflow with stronger separation of duties.
+- Short-lived credentials and token revocation.
+- Advanced ABAC policies.
+- Prompt injection detection and mitigation.
+- Secure integration with external AI tools.
+- Rate limiting and API security enhancements.
+- Improved monitoring and alerting.
+
+# 7. Learning Outcomes
+
+Through this project, I gained practical exposure to:
+
+- AI worker identity and access management.
+- Authentication using JWT.
+- Password security using bcrypt.
+- RBAC and ABAC implementation.
+- Secure API development using FastAPI.
+- Human-in-the-loop approval workflows.
+- Security testing using Pytest.
+- Static code analysis using Bandit.
+- Threat identification and vulnerability documentation.
+- Git and GitHub project management.
+
+# 8. Conclusion
+
+This project explores how security mechanisms can be applied to autonomous AI workers that interact with business resources and perform sensitive operations.
+
+Across the first four days, the work progressed from cybersecurity research and architecture design to backend implementation and security testing.
+
+The current prototype demonstrates the core concepts of worker identity, authentication, permission enforcement, secure action validation, human approval, and audit logging.
+
+The remaining development phase will focus on reviewing the overall implementation, addressing limitations, and preparing the final project submission.
 
 ---
 
-## 15. Conclusion
 
-This project explores the security requirements of an AI-powered workforce environment. It combines cybersecurity principles with backend development to create a structured approach to managing AI Worker identities, permissions and business actions.
-
-The initial research and architecture were translated into a working backend prototype using free and locally runnable technologies. Further development will focus on strengthening approval workflows, persistent audit records and automated security testing.
-
----
-**Day 3 status : completed**
----
-**Developed by Kavin M**  
+**Progress: Day 4 Completed**
